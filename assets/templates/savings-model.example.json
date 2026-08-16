@@ -1,0 +1,30 @@
+{
+  "client": "Example Organization",
+  "as_of": "2026-07-28",
+  "currency": "USD",
+  "affected_roles": 24,
+  "operating_weeks": 52,
+  "loaded_hourly_rate": {
+    "low": 30,
+    "high": 45,
+    "kind": "model_assumption"
+  },
+  "workflows": [
+    {
+      "id": "background-screening",
+      "name": "Background screening",
+      "annual_volume": 500,
+      "manual_minutes": 150,
+      "managed_minutes": 25,
+      "manual_handoffs": 12,
+      "managed_handoffs": 3,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "evidence_ids": [
+        "fact-001"
+      ],
+      "human_owner": "HR",
+      "high_impact": true
+    }
+  ]
+}

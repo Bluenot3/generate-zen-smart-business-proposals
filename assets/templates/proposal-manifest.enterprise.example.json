@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "client": {
+    "name": "Example Organization",
+    "scope": "Illustrative enterprise research and operating model"
+  },
+  "proposal": {
+    "title": "Example Organization Smart Business Solutions",
+    "as_of": "2026-01-31",
+    "mode": "executive-plus-evidence",
+    "assurance_tier": "enterprise",
+    "concept_only": true
+  },
+  "research_profile_path": "research-profile.enterprise.example.json",
+  "research": {
+    "facts": [
+      {
+        "id": "fact-001",
+        "claim": "Illustrative public operating requirement used to define the workflow.",
+        "kind": "public_fact",
+        "source_title": "Example Organization official site",
+        "source_url": "https://example.org/",
+        "source_date": "2026-01-01",
+        "accessed": "2026-01-31",
+        "confidence": "high"
+      }
+    ],
+    "systems": []
+  },
+  "savings_model_path": "savings-model.enterprise.example.json",
+  "reported_metrics": {
+    "recovered_hours": 1041.7,
+    "capacity_value_low": 31250,
+    "capacity_value_high": 46875
+  },
+  "visual": {
+    "deterministic_typography": true,
+    "generated_art_contains_final_text": false,
+    "has_evidence_sheet": true,
+    "official_logo": true,
+    "normal_view_readable": true,
+    "has_research_appendix": true
+  },
+  "controls": {
+    "human_decision_boundary": true,
+    "sensitive_data_minimized": true,
+    "integration_verified_or_labeled": true,
+    "data_classification_defined": true,
+    "least_privilege": true,
+    "audit_logging": true,
+    "retention_defined": true,
+    "compliance_certification_claimed": false
+  },
+  "deliverables": [
+    {
+      "type": "executive_png",
+      "path": "output/executive.png"
+    },
+    {
+      "type": "evidence_png",
+      "path": "output/evidence.png"
+    },
+    {
+      "type": "research_appendix",
+      "path": "output/organization-intelligence.pdf"
+    },
+    {
+      "type": "pdf",
+      "path": "output/proposal.pdf"
+    }
+  ]
+}

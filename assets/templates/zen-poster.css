@@ -1,0 +1,690 @@
+/* ==========================================================================
+   ZEN Smart Business Solutions — deterministic poster system
+   --------------------------------------------------------------------------
+   Every visible character on a Smart Business Solution is rendered by this
+   stylesheet, never by an image model. Generated art supplies the world;
+   this file supplies the language.
+
+   USAGE
+     <link rel="stylesheet" href="zen-poster.css">
+     Override the client block in :root, then compose the blocks documented in
+     references/composition-system.md.
+
+   THE ONLY THINGS YOU SHOULD EVER OVERRIDE
+     --brand-primary / --brand-secondary / --brand-accent   (from brand-tokens.json)
+     --ground                                                (client's dark world)
+     --canvas-w / --canvas-h                                 (page geometry)
+     --font-display / --font-body / --font-mono              (if brand fonts embedded)
+
+   Do not hand-tune individual sizes to fix overflow. Cut content instead —
+   see the density budget in composition-system.md.
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------
+   1. TOKENS
+   ---------------------------------------------------------------------- */
+:root {
+  /* --- canvas -------------------------------------------------------- */
+  --canvas-w: 2400px;
+  --canvas-h: 3400px;
+  --pad: 72px;
+  --gap: 34px;
+  --radius: 22px;
+  --radius-lg: 30px;
+  --rule: 2px;
+
+  /* --- client brand (OVERRIDE THESE) --------------------------------- */
+  --brand-primary: #38bdf8;
+  --brand-secondary: #a78bfa;
+  --brand-accent: #fbbf24;
+  --ground: #070d1c;
+
+  /* --- ZEN system colors (do not override) ---------------------------- */
+  --zen-cyan: #38bdf8;
+  --zen-ink: #e8f0ff;
+
+  /* --- derived surfaces ----------------------------------------------- */
+  --surface: color-mix(in srgb, var(--ground) 84%, #ffffff 16%);
+  --surface-2: color-mix(in srgb, var(--ground) 91%, #ffffff 9%);
+  --surface-raised: color-mix(in srgb, var(--ground) 78%, #ffffff 22%);
+  --hairline: color-mix(in srgb, var(--brand-primary) 26%, transparent);
+  --hairline-soft: color-mix(in srgb, #ffffff 12%, transparent);
+
+  /* --- text ----------------------------------------------------------- */
+  --ink: #f2f7ff;
+  --ink-2: color-mix(in srgb, var(--ink) 76%, var(--ground));
+  --ink-3: color-mix(in srgb, var(--ink) 55%, var(--ground));
+
+  /* Brand hues are frequently too dark for text on a dark ground. These
+     lightened forms are what type should use; the raw brand color stays
+     available for fills, rules and glows. */
+  --brand-primary-text: color-mix(in srgb, var(--brand-primary) 72%, #ffffff);
+  --brand-secondary-text: color-mix(in srgb, var(--brand-secondary) 72%, #ffffff);
+  --brand-accent-text: color-mix(in srgb, var(--brand-accent) 82%, #ffffff);
+
+  /* --- provenance (semantic, never decorative) ------------------------- */
+  --public: #34d399;
+  --derived: #38bdf8;
+  --modeled: #fbbf24;
+  --verified: #a78bfa;
+  --risk: #fb7185;
+
+  /* --- typography ----------------------------------------------------- */
+  --font-display: "Inter Tight", "Inter", "Helvetica Neue", "Liberation Sans",
+                  Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", "Liberation Mono",
+               "DejaVu Sans Mono", monospace;
+
+  /* Type scale, tuned for a 2400px-wide canvas. Legible at 100% browser fit
+     and at 50% zoom — the two tests that matter. */
+  --t-display: 118px;
+  --t-h1: 76px;
+  --t-h2: 52px;
+  --t-h3: 37px;
+  --t-lead: 32px;
+  --t-body: 27px;
+  --t-small: 23px;
+  --t-micro: 20px;
+  --t-metric: 104px;
+  --t-metric-sm: 64px;
+}
+
+/* -------------------------------------------------------------------------
+   2. PAGE
+   ---------------------------------------------------------------------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+body {
+  width: var(--canvas-w);
+  min-height: var(--canvas-h);
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.42;
+  overflow-x: hidden;
+}
+
+/* The page atmosphere: brand light blooming from the hero, never a flat fill. */
+.page {
+  position: relative;
+  width: var(--canvas-w);
+  min-height: var(--canvas-h);
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  background:
+    radial-gradient(1400px 900px at 78% 6%,
+      color-mix(in srgb, var(--brand-primary) 20%, transparent), transparent 70%),
+    radial-gradient(1200px 800px at 8% 34%,
+      color-mix(in srgb, var(--brand-secondary) 15%, transparent), transparent 68%),
+    radial-gradient(1000px 700px at 50% 100%,
+      color-mix(in srgb, var(--brand-accent) 9%, transparent), transparent 70%),
+    var(--ground);
+}
+
+/* Optional blueprint grid. Add class="page grid" for analytical/technical worlds. */
+.page.grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--brand-primary) 8%, transparent) 1px,
+                    transparent 1px),
+    linear-gradient(90deg,
+                    color-mix(in srgb, var(--brand-primary) 8%, transparent) 1px,
+                    transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 88%);
+}
+
+.page > * { position: relative; z-index: 1; }
+
+/* -------------------------------------------------------------------------
+   3. MASTHEAD
+   ---------------------------------------------------------------------- */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding-bottom: 26px;
+  border-bottom: var(--rule) solid var(--hairline);
+}
+
+.masthead-left { display: flex; align-items: center; gap: 22px; }
+
+.zen-mark {
+  width: 74px; height: 74px;
+  border-radius: 18px;
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 40px;
+  letter-spacing: -0.03em;
+  color: var(--zen-ink);
+  background: linear-gradient(145deg,
+              color-mix(in srgb, var(--zen-cyan) 26%, var(--ground)),
+              var(--ground));
+  border: 1px solid var(--hairline);
+}
+
+.zen-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--t-h3);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.zen-sub {
+  font-size: var(--t-micro);
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 5px;
+}
+
+.masthead-right { text-align: right; }
+
+.masthead-label {
+  font-size: var(--t-small);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Client logo lockup. Always an official asset — never an AI redraw. */
+.client-lockup {
+  display: flex; align-items: center; gap: 20px;
+  padding: 16px 24px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.client-lockup img { height: 68px; width: auto; display: block; }
+
+/* -------------------------------------------------------------------------
+   4. HEADLINE
+   ---------------------------------------------------------------------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 16px;
+  font-size: var(--t-small);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brand-primary-text);
+}
+.eyebrow::before {
+  content: "";
+  width: 64px; height: 3px;
+  background: var(--brand-primary);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: 850;
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+/* Second line carries the brand hue — the single strongest brand moment. */
+.display .turn {
+  display: block;
+  background: linear-gradient(94deg, var(--brand-primary-text),
+                              var(--brand-secondary-text));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.thesis {
+  font-size: var(--t-lead);
+  color: var(--ink-2);
+  max-width: 1500px;
+  margin-top: 20px;
+}
+.thesis em { color: var(--brand-accent-text); font-style: italic; }
+
+/* -------------------------------------------------------------------------
+   5. PROVENANCE PILLS — every material number carries one
+   ---------------------------------------------------------------------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: var(--t-micro);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid currentColor;
+}
+.pill::before {
+  content: "";
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill.public    { color: var(--public); }
+.pill.derived   { color: var(--derived); }
+.pill.modeled   { color: var(--modeled); }
+.pill.verified  { color: var(--verified); }
+.pill.risk      { color: var(--risk); }
+/* Provenance is never encoded by color alone — the text label carries it. */
+
+/* -------------------------------------------------------------------------
+   6. METRIC STRIP
+   ---------------------------------------------------------------------- */
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+.strip.three { grid-template-columns: repeat(3, 1fr); }
+
+.stat {
+  padding: 26px 30px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+  border-left: 5px solid var(--brand-primary);
+}
+.stat .pill { margin-bottom: 14px; }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: var(--t-metric-sm);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-size: var(--t-small);
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  margin-top: 10px;
+}
+
+/* -------------------------------------------------------------------------
+   7. HERO — generated isometric world + deterministic anchor labels
+   ---------------------------------------------------------------------- */
+.hero-row {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: var(--gap);
+  align-items: stretch;
+}
+.hero-row.left { grid-template-columns: 1fr 1.55fr; }
+
+.hero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--surface-2);
+  min-height: 900px;
+}
+.hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Schematic heroes from build_isometric.py must not be cropped: `cover` shifts
+   the artwork so the emitted anchor percentages no longer line up. Use
+   class="hero contain" whenever the anchors came from --anchors. */
+.hero.contain { display: grid; place-items: center; padding: 40px; }
+.hero.contain img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+
+/* Anchor percentages are measured against the artwork, not the padded frame.
+   Wrap a contained hero's image in .hero-art and put the anchors inside it so
+   the coordinates from --anchors land exactly. */
+.hero-art { position: relative; width: 100%; }
+.hero-art img { width: 100%; height: auto; display: block; }
+
+/* Anchor labels sit ON the art in real type. The image itself must contain
+   no words — see references/isometric-generation.md. */
+.anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 11px 20px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ground) 82%, transparent);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(6px);
+  font-size: var(--t-small);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.anchor .n {
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px;
+  margin-right: 12px;
+  border-radius: 7px;
+  background: var(--brand-primary);
+  color: var(--ground);
+  font-size: var(--t-micro);
+}
+/* Numbered anchors must map 1:1 to the wedge cards below. No decorative pins. */
+
+.hero-caption {
+  position: absolute; left: 30px; right: 30px; bottom: 30px;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+}
+.hero-thesis {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 800;
+  line-height: 1.16;
+  max-width: 74%;
+  text-shadow: 0 3px 26px var(--ground);
+}
+.concept-tag {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--modeled);
+  color: var(--modeled);
+  background: color-mix(in srgb, var(--ground) 74%, transparent);
+  font-size: var(--t-micro);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* CONCEPT VISUALIZATION is mandatory on any scene not built from a real plan. */
+
+/* -------------------------------------------------------------------------
+   8. ANCHOR METRIC + VISIBLE FORMULA
+   ---------------------------------------------------------------------- */
+.anchor-card {
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 38px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+.anchor-value {
+  font-family: var(--font-display);
+  font-size: var(--t-metric);
+  font-weight: 850;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--brand-primary-text);
+}
+.anchor-unit {
+  font-size: var(--t-h3);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* The formula is the credibility of the whole page. Always visible, always mono. */
+.formula {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  line-height: 1.75;
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--derived) 10%, var(--ground));
+  border: 1px solid color-mix(in srgb, var(--derived) 34%, transparent);
+  white-space: pre-wrap;
+}
+.formula .out { color: var(--brand-accent-text); font-weight: 700; }
+
+.caveat {
+  font-size: var(--t-small);
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+/* -------------------------------------------------------------------------
+   9. SECTION HEADS
+   ---------------------------------------------------------------------- */
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: var(--gap);
+  margin-top: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.section-note {
+  font-size: var(--t-small);
+  color: var(--ink-3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* -------------------------------------------------------------------------
+   10. WEDGE CARDS — before/after per automation
+   ---------------------------------------------------------------------- */
+.wedges { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.wedges.three { grid-template-columns: repeat(3, 1fr); }
+
+.wedge {
+  position: relative;
+  padding: 34px 36px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+  overflow: hidden;
+}
+.wedge::after {           /* oversized index, low contrast, pure wayfinding */
+  content: attr(data-n);
+  position: absolute; top: 20px; right: 30px;
+  font-family: var(--font-display);
+  font-size: 92px;
+  font-weight: 850;
+  line-height: 1;
+  color: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
+.wedge-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.wedge-n {
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--brand-primary) 24%, var(--ground));
+  border: 1px solid var(--hairline);
+  color: var(--brand-primary-text);
+  font-size: var(--t-small);
+  font-weight: 800;
+}
+.wedge-title {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.ba h4 {
+  font-size: var(--t-micro);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 11px;
+}
+.ba .now h4 { color: var(--risk); }
+.ba .next h4 { color: var(--public); }
+.ba p { font-size: var(--t-small); color: var(--ink-2); }
+
+.wedge-foot {
+  display: flex; justify-content: space-between; gap: 24px;
+  margin-top: 24px; padding-top: 20px;
+  border-top: 1px solid var(--hairline-soft);
+  font-size: var(--t-micro);
+}
+.wedge-foot .human { color: var(--ink-2); }
+.wedge-foot .human b { color: var(--verified); letter-spacing: 0.08em; }
+.wedge-foot .kpi { color: var(--brand-primary-text); text-align: right; }
+/* Every wedge names the human who still decides, and the KPI that proves it. */
+
+/* -------------------------------------------------------------------------
+   11. FLOW CHAINS — current path vs governed future path
+   ---------------------------------------------------------------------- */
+.flow-row { display: grid; grid-template-columns: 1fr 92px 1fr; gap: 22px; align-items: center; }
+
+.flow {
+  padding: 32px 34px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+}
+.flow.now  { border-left: 5px solid var(--risk); }
+.flow.next { border-left: 5px solid var(--public); }
+.flow-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.flow-title {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.step {
+  padding: 13px 20px;
+  border-radius: 11px;
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline-soft);
+  font-size: var(--t-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chain .sep { color: var(--ink-3); font-size: var(--t-h3); line-height: 1; }
+.flow.next .step { border-color: color-mix(in srgb, var(--public) 34%, transparent); }
+
+/* Real glyph arrow between the two states — never "->" typed as text. */
+.flow-arrow {
+  display: grid; place-items: center;
+  font-size: 76px;
+  line-height: 1;
+  color: var(--brand-accent);
+}
+
+.flow-note { margin-top: 20px; font-size: var(--t-small); color: var(--ink-3); }
+
+/* -------------------------------------------------------------------------
+   12. PILOT GATES + GUARDRAILS
+   ---------------------------------------------------------------------- */
+.split { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--gap); }
+
+.panel {
+  padding: 38px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+}
+.panel-title {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.gates { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.gate {
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline-soft);
+}
+.gate-value {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 850;
+  color: var(--brand-accent-text);
+}
+.gate-label { font-size: var(--t-micro); color: var(--ink-3); margin-top: 8px; }
+
+.checks { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.checks li {
+  display: grid; grid-template-columns: 34px 1fr; gap: 14px;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+.checks li::before {
+  content: "✓";
+  color: var(--public);
+  font-weight: 800;
+  font-size: var(--t-body);
+  line-height: 1.2;
+}
+
+/* -------------------------------------------------------------------------
+   13. ASK + FOOTER
+   ---------------------------------------------------------------------- */
+.ask {
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  padding: 36px 40px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--brand-accent) 12%, var(--ground));
+  border: 1px solid color-mix(in srgb, var(--brand-accent) 44%, transparent);
+}
+.ask-label {
+  font-size: var(--t-small);
+  font-weight: 800;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--brand-accent-text);
+  margin-bottom: 12px;
+}
+.ask-text {
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.footer {
+  display: grid; grid-template-columns: 1fr auto; gap: var(--gap);
+  align-items: end;
+  margin-top: auto;
+  padding-top: 30px;
+  /* Keeps the last line clear of the trim edge when the canvas is sized to fit. */
+  padding-bottom: 12px;
+  border-top: var(--rule) solid var(--hairline);
+}
+.sources {
+  font-size: var(--t-micro);
+  color: var(--ink-3);
+  line-height: 1.55;
+  max-width: 1550px;
+}
+.zen-footer {
+  text-align: right;
+  font-size: var(--t-small);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-primary-text);
+}
+/* Concept-proposal disclosure is mandatory. No implied endorsement or deployment. */
+
+/* -------------------------------------------------------------------------
+   14. UTILITIES
+   ---------------------------------------------------------------------- */
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--ink-3); }
+.stack { display: flex; flex-direction: column; gap: var(--gap); }
+.stack-sm { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; align-items: center; gap: 16px; }
+.spread { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.grow { flex: 1; }
+
+/* Print/PDF: preserve the dark world exactly as designed. */
+@media print {
+  @page { size: var(--canvas-w) var(--canvas-h); margin: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
