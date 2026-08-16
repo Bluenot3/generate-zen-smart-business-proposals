@@ -1,0 +1,104 @@
+{
+  "client": "Illustrative six-branch YMCA association",
+  "as_of": "2026-07-28",
+  "currency": "USD",
+  "affected_roles": 24,
+  "operating_weeks": 52,
+  "loaded_hourly_rate": {
+    "low": 30,
+    "high": 45,
+    "kind": "model_assumption"
+  },
+  "workflows": [
+    {
+      "id": "background-screening",
+      "name": "Background screening",
+      "annual_volume": 500,
+      "manual_minutes": 150,
+      "managed_minutes": 25,
+      "manual_handoffs": 12,
+      "managed_handoffs": 3,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "human_owner": "HR",
+      "high_impact": true
+    },
+    {
+      "id": "volunteer-onboarding",
+      "name": "Volunteer onboarding and credentials",
+      "annual_volume": 500,
+      "manual_minutes": 60,
+      "managed_minutes": 15,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "human_owner": "Volunteer services",
+      "high_impact": false
+    },
+    {
+      "id": "incident-routing",
+      "name": "Incident and near-miss routing",
+      "annual_volume": 600,
+      "manual_minutes": 30,
+      "managed_minutes": 10,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "human_owner": "Safety lead",
+      "high_impact": true
+    },
+    {
+      "id": "facility-work-orders",
+      "name": "Facility work orders and SLA",
+      "annual_volume": 1200,
+      "manual_minutes": 25,
+      "managed_minutes": 10,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "human_owner": "Facilities",
+      "high_impact": false
+    },
+    {
+      "id": "purchase-approval",
+      "name": "Purchase and reimbursement approval",
+      "annual_volume": 1500,
+      "manual_minutes": 20,
+      "managed_minutes": 8,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "human_owner": "Finance",
+      "high_impact": false
+    },
+    {
+      "id": "member-service",
+      "name": "Member hold, cancellation and refund",
+      "annual_volume": 3000,
+      "manual_minutes": 15,
+      "managed_minutes": 5,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "human_owner": "Member services",
+      "high_impact": false
+    },
+    {
+      "id": "weekly-reporting",
+      "name": "Weekly program and grant reporting",
+      "annual_volume": 52,
+      "manual_minutes": 600,
+      "managed_minutes": 120,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "human_owner": "Program impact",
+      "high_impact": false
+    },
+    {
+      "id": "vendor-renewal",
+      "name": "Vendor COI, W-9 and renewal",
+      "annual_volume": 200,
+      "manual_minutes": 45,
+      "managed_minutes": 15,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "human_owner": "Finance",
+      "high_impact": false
+    }
+  ]
+}

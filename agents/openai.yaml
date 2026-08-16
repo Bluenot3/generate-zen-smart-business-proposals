@@ -1,0 +1,11 @@
+interface:
+  display_name: "ZEN Enterprise Value Proposals"
+  short_description: "Auditable research, ROI, systems and proposal design"
+  default_prompt: "Use $generate-zen-smart-business-proposals to research an organization, identify evidence-backed automation opportunities, model ROI, and create an enterprise-grade visual proposal."
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

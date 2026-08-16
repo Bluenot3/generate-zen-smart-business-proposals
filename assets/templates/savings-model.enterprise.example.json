@@ -1,0 +1,48 @@
+{
+  "client": "Example Organization",
+  "as_of": "2026-01-31",
+  "currency": "USD",
+  "assurance_tier": "enterprise",
+  "affected_roles": 24,
+  "operating_weeks": 52,
+  "loaded_hourly_rate": {
+    "low": 30,
+    "high": 45,
+    "kind": "model_assumption"
+  },
+  "workflows": [
+    {
+      "id": "background-screening",
+      "name": "Background screening",
+      "annual_volume": 500,
+      "manual_minutes": 150,
+      "managed_minutes": 25,
+      "manual_handoffs": 12,
+      "managed_handoffs": 3,
+      "input_kind": "model_assumption",
+      "confidence": "low",
+      "financial_class": "recovered_capacity",
+      "evidence_ids": [
+        "fact-001"
+      ],
+      "human_owner": "Human resources",
+      "high_impact": true,
+      "volume_basis": "Illustrative annual scenario pending client case count.",
+      "manual_time_basis": "Illustrative cumulative staff and applicant time pending observation.",
+      "managed_time_basis": "Includes human review, exceptions, approval and quality checks.",
+      "exception_rate": 0.15,
+      "sensitivity": {
+        "low": {
+          "annual_volume": 350,
+          "manual_minutes": 120,
+          "managed_minutes": 35
+        },
+        "high": {
+          "annual_volume": 650,
+          "manual_minutes": 165,
+          "managed_minutes": 20
+        }
+      }
+    }
+  ]
+}

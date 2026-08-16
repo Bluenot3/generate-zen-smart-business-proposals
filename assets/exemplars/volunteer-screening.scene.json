@@ -1,0 +1,21 @@
+{
+  "title": "Volunteer screening — governed spine",
+  "palette": {"primary": "#2f6fd0", "secondary": "#d8324a", "accent": "#f2a900", "ground": "#050b16"},
+  "zones": [
+    {"id": "intake",  "label": "WEB INTAKE",       "cell": [0, 0], "height": 30, "tone": "primary",   "props": ["desk", "screen"]},
+    {"id": "form",    "label": "STRUCTURED FORM",  "cell": [1, 0], "height": 46, "tone": "primary",   "props": ["screen"]},
+    {"id": "flow",    "label": "ORCHESTRATION",    "cell": [2, 0], "height": 78, "tone": "accent",    "props": ["server"]},
+    {"id": "branch",  "label": "BRANCH MANAGER",   "cell": [0, 1], "height": 34, "tone": "secondary", "props": ["table", "people"]},
+    {"id": "vendor",  "label": "SCREENING VENDOR", "cell": [1, 1], "height": 56, "tone": "neutral",   "props": ["server"]},
+    {"id": "record",  "label": "CASE RECORD",      "cell": [2, 1], "height": 44, "tone": "primary",   "props": ["shelf"]},
+    {"id": "club",    "label": "CLUB FLOOR",       "cell": [1, 2], "height": 26, "tone": "secondary", "props": ["people", "table"]}
+  ],
+  "flows": [
+    {"from": "intake", "to": "form",   "tone": "primary"},
+    {"from": "form",   "to": "flow",   "tone": "accent"},
+    {"from": "flow",   "to": "branch", "tone": "accent"},
+    {"from": "flow",   "to": "vendor", "tone": "accent"},
+    {"from": "vendor", "to": "record", "tone": "primary"},
+    {"from": "record", "to": "club",   "tone": "secondary"}
+  ]
+}

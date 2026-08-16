@@ -1,0 +1,727 @@
+{
+  "schema_version": "2.0",
+  "assurance_tier": "enterprise",
+  "organization": {
+    "legal_name": "Example Organization",
+    "public_name": "Example Organization",
+    "organization_type": "private_company",
+    "scope": "Illustrative organization-wide discovery",
+    "official_domain": "example.org",
+    "parent_or_affiliate": null,
+    "locations_in_scope": [],
+    "entity_resolution": {
+      "status": "resolved",
+      "evidence_ids": [
+        "fact-identity"
+      ],
+      "notes": "Template entity resolved to the official example domain."
+    }
+  },
+  "research": {
+    "as_of": "2026-01-31",
+    "evidence": [
+      {
+        "id": "fact-identity",
+        "claim": "The official example domain identifies the illustrative target organization.",
+        "kind": "public_fact",
+        "source_class": "primary",
+        "source_title": "Example Organization official site",
+        "source_url": "https://example.org/",
+        "source_date": null,
+        "date_status": "undated",
+        "accessed": "2026-01-31",
+        "confidence": "high",
+        "scope": "Entity identity and public brand",
+        "notes": "Demonstration evidence only; replace with target-specific sources."
+      },
+      {
+        "id": "fact-digital",
+        "claim": "The illustrative target exposes a public website journey.",
+        "kind": "public_fact",
+        "source_class": "primary",
+        "source_title": "Example Organization public website",
+        "source_url": "https://example.org/",
+        "source_date": null,
+        "date_status": "undated",
+        "accessed": "2026-01-31",
+        "confidence": "high",
+        "scope": "Public digital channel",
+        "notes": "Replace with observed target website, forms and portal paths."
+      },
+      {
+        "id": "assumption-opportunities",
+        "claim": "Candidate workflow friction, volume and timing require client validation.",
+        "kind": "model_assumption",
+        "source_class": "none",
+        "source_title": "",
+        "source_url": "",
+        "source_date": null,
+        "accessed": null,
+        "confidence": "low",
+        "scope": "Illustrative opportunity inventory",
+        "notes": "Use only as a template for bounded hypotheses and discovery questions."
+      }
+    ],
+    "coverage": [
+      {
+        "domain": "identity",
+        "status": "verified",
+        "evidence_ids": [
+          "fact-identity"
+        ],
+        "notes": "Official domain matched."
+      },
+      {
+        "domain": "operating_footprint",
+        "status": "partial",
+        "evidence_ids": [
+          "fact-identity"
+        ],
+        "notes": "Public scope is visible; exact operating units require validation."
+      },
+      {
+        "domain": "offerings",
+        "status": "partial",
+        "evidence_ids": [
+          "fact-identity"
+        ],
+        "notes": "Replace with target-specific products, services or programs."
+      },
+      {
+        "domain": "customer_member_journey",
+        "status": "partial",
+        "evidence_ids": [
+          "fact-digital"
+        ],
+        "notes": "Public entry point observed; internal handoffs are unknown."
+      },
+      {
+        "domain": "workforce",
+        "status": "not_public",
+        "evidence_ids": [],
+        "notes": "No official workforce denominator is included in this template."
+      },
+      {
+        "domain": "financials",
+        "status": "not_public",
+        "evidence_ids": [],
+        "notes": "No official financial disclosure is included in this template."
+      },
+      {
+        "domain": "strategy",
+        "status": "partial",
+        "evidence_ids": [
+          "fact-identity"
+        ],
+        "notes": "Replace with the newest official priorities and initiatives."
+      },
+      {
+        "domain": "technology",
+        "status": "unresolved",
+        "evidence_ids": [],
+        "notes": "Collaboration, identity and core operating platforms require discovery."
+      },
+      {
+        "domain": "digital_channels",
+        "status": "partial",
+        "evidence_ids": [
+          "fact-digital"
+        ],
+        "notes": "Official website observed; social and owned-channel inventory is incomplete."
+      },
+      {
+        "domain": "forms_portals",
+        "status": "partial",
+        "evidence_ids": [
+          "fact-digital"
+        ],
+        "notes": "Public website path observed; exact forms and systems of record are unknown."
+      },
+      {
+        "domain": "procurement_vendor_behavior",
+        "status": "unresolved",
+        "evidence_ids": [],
+        "notes": "Buying route and contractor willingness require discovery."
+      },
+      {
+        "domain": "compliance_risk",
+        "status": "unresolved",
+        "evidence_ids": [],
+        "notes": "Applicable privacy, records, accessibility and sector controls require discovery."
+      },
+      {
+        "domain": "brand_visual",
+        "status": "partial",
+        "evidence_ids": [
+          "fact-identity"
+        ],
+        "notes": "Official domain is available; obtain official logo files and usage rules."
+      },
+      {
+        "domain": "public_reputation",
+        "status": "unresolved",
+        "evidence_ids": [],
+        "notes": "No reputation claims are made in this template."
+      }
+    ],
+    "systems": [
+      {
+        "name": "Microsoft 365",
+        "category": "collaboration_productivity",
+        "evidence_state": "hypothesis",
+        "evidence_ids": [],
+        "scope": "Unknown",
+        "capabilities_supported": [],
+        "capabilities_not_established": [
+          "Teams",
+          "SharePoint",
+          "Power Platform",
+          "tenant access",
+          "premium connectors"
+        ],
+        "integration_lanes": [
+          "Native workflow if licenses and tenant policy are confirmed"
+        ],
+        "discovery_question": "Confirm whether Microsoft 365 is used and which licenses, environments and controls are available."
+      },
+      {
+        "name": "Google Workspace",
+        "category": "collaboration_productivity",
+        "evidence_state": "hypothesis",
+        "evidence_ids": [],
+        "scope": "Unknown",
+        "capabilities_supported": [],
+        "capabilities_not_established": [
+          "Gmail",
+          "Drive",
+          "Forms",
+          "Apps Script",
+          "Workspace edition"
+        ],
+        "integration_lanes": [
+          "Workspace-native workflow if ownership and permissions are confirmed"
+        ],
+        "discovery_question": "Confirm whether Google Workspace is used and which data, automation and integration permissions are available."
+      }
+    ],
+    "digital_channels": [
+      {
+        "channel": "website",
+        "state": "active",
+        "official_url": "https://example.org/",
+        "verification_basis": "Official domain",
+        "observation_start": "2026-01-01",
+        "observation_end": "2026-01-31",
+        "posts_observed": 0,
+        "cadence_per_week": null,
+        "content_mix": [
+          "Organization information"
+        ],
+        "call_to_action_path": "Requires target-specific inspection",
+        "response_signal": "Not observed",
+        "professionalism_score": 3,
+        "evidence_ids": [
+          "fact-digital"
+        ]
+      },
+      {
+        "channel": "linkedin",
+        "state": "unverified",
+        "official_url": "",
+        "verification_basis": "No official account included in the template",
+        "posts_observed": null,
+        "professionalism_score": null,
+        "evidence_ids": []
+      }
+    ],
+    "financial_operating_profile": {
+      "availability": "not_public",
+      "metrics": [],
+      "notes": "Replace with official filings, budgets, audited statements or client-verified operating denominators."
+    },
+    "procurement_profile": {
+      "readiness": "unknown",
+      "evidence_ids": [],
+      "likely_buyers": [],
+      "buying_route": [],
+      "signals": [],
+      "barriers": [
+        "Contracting authority",
+        "Budget owner",
+        "Security review",
+        "Data access"
+      ],
+      "notes": "No evidence-based buying route is included in this template."
+    }
+  },
+  "opportunities": [
+    {
+      "id": "structured-intake",
+      "name": "Structured intake and case creation",
+      "outcome": "time_capacity",
+      "pain_hypothesis": "Unstructured email or document intake may create re-keying, incomplete submissions and status chasing.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "A customer, member, applicant or employee submits a request.",
+      "current_state": "Assumed form, attachment, email or phone intake followed by manual routing.",
+      "target_state": "Structured intake writes one case record, assigns an owner and routes exceptions.",
+      "human_owner": "Operations",
+      "success_metric": "Median staff minutes and incomplete-submission rate per case.",
+      "financial_class": "recovered_capacity",
+      "integration_options": [
+        "Native form and workflow",
+        "Approved API or connector"
+      ],
+      "discovery_questions": [
+        "Count annual submissions, handoffs, incomplete cases and staff minutes."
+      ],
+      "scorecard": {
+        "frequency": 5,
+        "labor_burden": 4,
+        "handoffs": 4,
+        "data_readiness": 4,
+        "integration_feasibility": 4,
+        "exception_predictability": 4,
+        "strategic_value": 4,
+        "buyer_priority": 4,
+        "procurement_fit": 4,
+        "time_to_value": 5,
+        "control_risk": 2,
+        "implementation_effort": 2,
+        "change_resistance": 2
+      }
+    },
+    {
+      "id": "report-assembly",
+      "name": "Recurring report assembly and distribution",
+      "outcome": "time_capacity",
+      "pain_hypothesis": "Recurring reports may require repeated exports, spreadsheet compilation, commentary and email distribution.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "Daily, weekly or monthly reporting deadline.",
+      "current_state": "Assumed manual export, compilation, commentary and distribution.",
+      "target_state": "Scheduled data refresh, exception summary, human approval and controlled distribution.",
+      "human_owner": "Reporting owner",
+      "success_metric": "Staff hours per reporting cycle and number of manual source touches.",
+      "financial_class": "recovered_capacity",
+      "integration_options": [
+        "Scheduled export and governed dashboard",
+        "API or warehouse query"
+      ],
+      "discovery_questions": [
+        "Inventory recurring reports, source systems, recipients and preparation time."
+      ],
+      "scorecard": {
+        "frequency": 5,
+        "labor_burden": 5,
+        "handoffs": 4,
+        "data_readiness": 3,
+        "integration_feasibility": 3,
+        "exception_predictability": 4,
+        "strategic_value": 5,
+        "buyer_priority": 5,
+        "procurement_fit": 4,
+        "time_to_value": 4,
+        "control_risk": 2,
+        "implementation_effort": 3,
+        "change_resistance": 2
+      }
+    },
+    {
+      "id": "approval-routing",
+      "name": "Approval routing and evidence",
+      "outcome": "risk_decision_quality",
+      "pain_hypothesis": "Email-based approvals may create unclear ownership, delay and fragmented evidence.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "A purchase, exception, reimbursement or policy request is submitted.",
+      "current_state": "Assumed email forwarding and manual follow-up.",
+      "target_state": "Rules route the request to an authorized approver and preserve the decision record.",
+      "human_owner": "Finance or policy owner",
+      "success_metric": "Median approval cycle time, aging exceptions and complete audit records.",
+      "financial_class": "risk_reduction",
+      "integration_options": [
+        "Native approvals",
+        "Case record with signed decision evidence"
+      ],
+      "discovery_questions": [
+        "Identify approval types, thresholds, owners, volumes and evidence requirements."
+      ],
+      "scorecard": {
+        "frequency": 4,
+        "labor_burden": 3,
+        "handoffs": 5,
+        "data_readiness": 4,
+        "integration_feasibility": 4,
+        "exception_predictability": 4,
+        "strategic_value": 4,
+        "buyer_priority": 4,
+        "procurement_fit": 4,
+        "time_to_value": 4,
+        "control_risk": 3,
+        "implementation_effort": 2,
+        "change_resistance": 2
+      }
+    },
+    {
+      "id": "staff-onboarding",
+      "name": "Staff or volunteer onboarding coordination",
+      "outcome": "time_capacity",
+      "pain_hypothesis": "Onboarding may require repeated document requests, access tasks, reminders and status updates.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "An authorized hire or volunteer is approved to begin onboarding.",
+      "current_state": "Assumed checklist coordination across email, documents and separate owners.",
+      "target_state": "One onboarding record orchestrates tasks while decisions and sensitive data remain in approved systems.",
+      "human_owner": "Human resources or volunteer services",
+      "success_metric": "Coordinator minutes, days to readiness and overdue tasks per onboarding.",
+      "financial_class": "recovered_capacity",
+      "integration_options": [
+        "HRIS-triggered workflow",
+        "Secure invitation and task orchestration"
+      ],
+      "discovery_questions": [
+        "Confirm annual onboardings, required tasks, systems, owners and exception rates."
+      ],
+      "scorecard": {
+        "frequency": 3,
+        "labor_burden": 4,
+        "handoffs": 5,
+        "data_readiness": 3,
+        "integration_feasibility": 3,
+        "exception_predictability": 3,
+        "strategic_value": 4,
+        "buyer_priority": 4,
+        "procurement_fit": 3,
+        "time_to_value": 3,
+        "control_risk": 4,
+        "implementation_effort": 3,
+        "change_resistance": 3
+      }
+    },
+    {
+      "id": "credential-renewal",
+      "name": "Credential, certificate and renewal tracking",
+      "outcome": "risk_decision_quality",
+      "pain_hypothesis": "Expiration dates may be tracked in spreadsheets with manual reminder and escalation work.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "A credential, certificate, license or document approaches expiration.",
+      "current_state": "Assumed spreadsheet monitoring and manual reminders.",
+      "target_state": "A governed register sends reminders, escalates exceptions and retains current evidence.",
+      "human_owner": "Compliance or operations",
+      "success_metric": "Coordinator hours, overdue items and days-to-renewal.",
+      "financial_class": "risk_reduction",
+      "integration_options": [
+        "Structured register and scheduled alerts",
+        "Approved vendor status feed"
+      ],
+      "discovery_questions": [
+        "Inventory tracked credentials, renewal rules, owners and overdue history."
+      ],
+      "scorecard": {
+        "frequency": 4,
+        "labor_burden": 3,
+        "handoffs": 3,
+        "data_readiness": 4,
+        "integration_feasibility": 5,
+        "exception_predictability": 5,
+        "strategic_value": 4,
+        "buyer_priority": 4,
+        "procurement_fit": 4,
+        "time_to_value": 5,
+        "control_risk": 3,
+        "implementation_effort": 2,
+        "change_resistance": 2
+      }
+    },
+    {
+      "id": "service-requests",
+      "name": "Customer or member service request routing",
+      "outcome": "service_revenue",
+      "pain_hypothesis": "Requests arriving across phone, email and social channels may lack one owner, SLA and next action.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "A customer or member submits a service request.",
+      "current_state": "Assumed multi-channel intake and manual assignment.",
+      "target_state": "One case state routes the request, alerts on SLA risk and keeps the response human-approved.",
+      "human_owner": "Customer or member services",
+      "success_metric": "First-response time, resolution time, aged cases and repeat contacts.",
+      "financial_class": "revenue_opportunity",
+      "integration_options": [
+        "CRM or service-desk workflow",
+        "Shared case register and alerts"
+      ],
+      "discovery_questions": [
+        "Measure channel volumes, repeated contacts, resolution times and ownership gaps."
+      ],
+      "scorecard": {
+        "frequency": 5,
+        "labor_burden": 4,
+        "handoffs": 4,
+        "data_readiness": 3,
+        "integration_feasibility": 4,
+        "exception_predictability": 3,
+        "strategic_value": 5,
+        "buyer_priority": 5,
+        "procurement_fit": 4,
+        "time_to_value": 4,
+        "control_risk": 2,
+        "implementation_effort": 3,
+        "change_resistance": 3
+      }
+    },
+    {
+      "id": "facility-work-orders",
+      "name": "Facility requests and SLA escalation",
+      "outcome": "time_capacity",
+      "pain_hypothesis": "Facility issues may be reported through calls or messages without consistent priority, ownership or closure evidence.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "A staff member reports a facility or equipment issue.",
+      "current_state": "Assumed calls, email or chat followed by manual status chasing.",
+      "target_state": "Structured request, priority rule, owner, SLA, exception escalation and closure evidence.",
+      "human_owner": "Facilities",
+      "success_metric": "Dispatch minutes, cycle time, SLA misses and repeat status contacts.",
+      "financial_class": "recovered_capacity",
+      "integration_options": [
+        "Existing work-order platform connector",
+        "Structured request register"
+      ],
+      "discovery_questions": [
+        "Count annual requests, priority classes, vendors, response time and rework."
+      ],
+      "scorecard": {
+        "frequency": 4,
+        "labor_burden": 3,
+        "handoffs": 4,
+        "data_readiness": 4,
+        "integration_feasibility": 4,
+        "exception_predictability": 4,
+        "strategic_value": 3,
+        "buyer_priority": 3,
+        "procurement_fit": 4,
+        "time_to_value": 4,
+        "control_risk": 2,
+        "implementation_effort": 2,
+        "change_resistance": 2
+      }
+    },
+    {
+      "id": "meeting-actions",
+      "name": "Meeting decisions and action follow-through",
+      "outcome": "risk_decision_quality",
+      "pain_hypothesis": "Decisions and action items may be dispersed across notes, email and chat without one accountable register.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "An approved meeting concludes.",
+      "current_state": "Assumed manual notes and reminder messages.",
+      "target_state": "Human-approved decisions and actions write to a controlled register with owners and due dates.",
+      "human_owner": "Meeting chair or project owner",
+      "success_metric": "Minutes spent compiling notes, overdue actions and missing decision evidence.",
+      "financial_class": "recovered_capacity",
+      "integration_options": [
+        "Meeting transcript summary with approval",
+        "Task-system connector"
+      ],
+      "discovery_questions": [
+        "Identify recurring meetings, note-preparation time, task systems and overdue-action rates."
+      ],
+      "scorecard": {
+        "frequency": 5,
+        "labor_burden": 3,
+        "handoffs": 3,
+        "data_readiness": 4,
+        "integration_feasibility": 5,
+        "exception_predictability": 4,
+        "strategic_value": 3,
+        "buyer_priority": 3,
+        "procurement_fit": 4,
+        "time_to_value": 5,
+        "control_risk": 2,
+        "implementation_effort": 2,
+        "change_resistance": 2
+      }
+    },
+    {
+      "id": "vendor-documents",
+      "name": "Vendor document and renewal coordination",
+      "outcome": "risk_decision_quality",
+      "pain_hypothesis": "Insurance, tax, contract and security documents may require repeated collection and renewal chasing.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "A vendor is onboarded or a required document approaches expiration.",
+      "current_state": "Assumed email requests, attachment storage and spreadsheet tracking.",
+      "target_state": "A vendor record tracks required evidence, sends reminders and routes exceptions to an authorized owner.",
+      "human_owner": "Procurement or finance",
+      "success_metric": "Coordinator minutes, missing documents, expired records and onboarding cycle time.",
+      "financial_class": "risk_reduction",
+      "integration_options": [
+        "Procurement platform connector",
+        "Secure upload and governed register"
+      ],
+      "discovery_questions": [
+        "Count active vendors, document types, renewal events and escalation work."
+      ],
+      "scorecard": {
+        "frequency": 3,
+        "labor_burden": 4,
+        "handoffs": 4,
+        "data_readiness": 3,
+        "integration_feasibility": 4,
+        "exception_predictability": 4,
+        "strategic_value": 4,
+        "buyer_priority": 4,
+        "procurement_fit": 5,
+        "time_to_value": 3,
+        "control_risk": 3,
+        "implementation_effort": 3,
+        "change_resistance": 3
+      }
+    },
+    {
+      "id": "event-outreach",
+      "name": "Event, donor or recruit outreach orchestration",
+      "outcome": "service_revenue",
+      "pain_hypothesis": "Repeated list preparation, personalization, reminders and follow-up may consume staff time and create inconsistent engagement.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "An approved campaign, event or outreach cohort is created.",
+      "current_state": "Assumed spreadsheet lists, manual personalization and channel-by-channel follow-up.",
+      "target_state": "Approved audience rules generate personalized drafts, reminders and response queues with human review.",
+      "human_owner": "Development, recruiting or marketing",
+      "success_metric": "Preparation hours, response rate, attendance or qualified follow-up rate.",
+      "financial_class": "revenue_opportunity",
+      "integration_options": [
+        "CRM and approved email/SMS platform",
+        "Structured campaign record"
+      ],
+      "discovery_questions": [
+        "Confirm consent, audience volume, channels, baseline engagement and contribution margin."
+      ],
+      "scorecard": {
+        "frequency": 4,
+        "labor_burden": 4,
+        "handoffs": 3,
+        "data_readiness": 3,
+        "integration_feasibility": 3,
+        "exception_predictability": 3,
+        "strategic_value": 5,
+        "buyer_priority": 5,
+        "procurement_fit": 4,
+        "time_to_value": 4,
+        "control_risk": 3,
+        "implementation_effort": 3,
+        "change_resistance": 3
+      }
+    },
+    {
+      "id": "knowledge-assistant",
+      "name": "Approved knowledge and policy assistant",
+      "outcome": "time_capacity",
+      "pain_hypothesis": "Staff may repeatedly search for policy, process and program answers across scattered files and messages.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "An authorized user asks an operational question.",
+      "current_state": "Assumed file search, colleague interruption or repeated email questions.",
+      "target_state": "A grounded assistant returns an approved answer with source, version and escalation path.",
+      "human_owner": "Knowledge or policy owner",
+      "success_metric": "Search minutes, repeated questions, answer accuracy and escalation rate.",
+      "financial_class": "recovered_capacity",
+      "integration_options": [
+        "Approved document repository",
+        "Arsenal grounded agent with access controls"
+      ],
+      "discovery_questions": [
+        "Inventory authoritative sources, access groups, update cadence and prohibited answers."
+      ],
+      "scorecard": {
+        "frequency": 5,
+        "labor_burden": 3,
+        "handoffs": 3,
+        "data_readiness": 3,
+        "integration_feasibility": 4,
+        "exception_predictability": 3,
+        "strategic_value": 4,
+        "buyer_priority": 4,
+        "procurement_fit": 4,
+        "time_to_value": 4,
+        "control_risk": 3,
+        "implementation_effort": 3,
+        "change_resistance": 3
+      }
+    },
+    {
+      "id": "channel-publishing",
+      "name": "Approved multi-channel publishing",
+      "outcome": "service_revenue",
+      "pain_hypothesis": "The same event, service or policy information may be manually recopied across website, social, email and SMS.",
+      "evidence_ids": [
+        "assumption-opportunities"
+      ],
+      "confidence": "low",
+      "trigger": "An authorized owner approves a new event, update or announcement.",
+      "current_state": "Assumed channel-by-channel drafting, copying and scheduling.",
+      "target_state": "One approved record produces channel-ready drafts, publishing tasks and consistency checks.",
+      "human_owner": "Communications",
+      "success_metric": "Publishing minutes, inconsistencies, missed channels and engagement path completion.",
+      "financial_class": "recovered_capacity",
+      "integration_options": [
+        "Approved social and email connectors",
+        "Publishing task packets where APIs are unavailable"
+      ],
+      "discovery_questions": [
+        "Inventory channels, owners, post frequency, approval rules and available APIs."
+      ],
+      "scorecard": {
+        "frequency": 4,
+        "labor_burden": 3,
+        "handoffs": 3,
+        "data_readiness": 4,
+        "integration_feasibility": 3,
+        "exception_predictability": 4,
+        "strategic_value": 4,
+        "buyer_priority": 4,
+        "procurement_fit": 4,
+        "time_to_value": 4,
+        "control_risk": 2,
+        "implementation_effort": 3,
+        "change_resistance": 2
+      }
+    }
+  ],
+  "selected_opportunity_ids": [
+    "structured-intake",
+    "report-assembly",
+    "service-requests"
+  ],
+  "discovery_questions": [
+    "Which collaboration, identity, document, workflow and reporting platforms are in current production?",
+    "What are the annual volumes, staff minutes, handoffs and exception rates for the shortlisted workflows?",
+    "Who owns the operating process, system access, security review and purchase approval?",
+    "Which data classes, retention rules, licenses, APIs and connectors constrain implementation?",
+    "How will recovered capacity be redeployed or converted into measurable cost avoidance?"
+  ]
+}

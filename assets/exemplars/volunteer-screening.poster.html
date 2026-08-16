@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZEN Smart Business Solution — Volunteer Screening</title>
+<link rel="stylesheet" href="../templates/zen-poster.css">
+<style>
+  /* Client brand block — the only tokens a new proposal should override.
+     Values would come from brand-tokens.json in a live engagement. */
+  :root {
+    --brand-primary: #2f6fd0;
+    --brand-secondary: #d8324a;
+    --brand-accent: #f2a900;
+    --ground: #050b16;
+    --canvas-w: 2400px;
+    --canvas-h: 4380px;
+  }
+  /* Illustrative wordmark stands in for the official logo asset. A live
+     proposal embeds the client's own file — never a redrawn mark. */
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 850;
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .wordmark span { display: block; color: var(--brand-accent-text); font-size: 23px; letter-spacing: .18em; }
+</style>
+</head>
+<body>
+<div class="page grid">
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <div class="zen-mark">Z</div>
+      <div>
+        <div class="zen-name">ZEN AI Co.</div>
+        <div class="zen-sub">Arsenal · Smart Business Solutions</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="masthead-right">
+        <div class="masthead-label">Executive Impact Sheet</div>
+        <div class="muted" style="font-size:var(--t-small);margin-top:8px">Illustrative reconstruction</div>
+      </div>
+      <div class="client-lockup">
+        <div class="wordmark">Youth Club<br>Association<span>Volunteer operations</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="headline">
+    <div class="eyebrow">Flagship workflow — volunteer background screening</div>
+    <h1 class="display">Twelve handoffs become
+      <span class="turn">one governed record.</span></h1>
+    <p class="thesis">Replace the inbox-and-PDF chain with one structured intake, one owner and one clock —
+      <em>on the Microsoft licences the association already pays for.</em></p>
+  </section>
+
+  <div class="strip">
+    <div class="stat">
+      <span class="pill modeled">Modeled</span>
+      <div class="stat-value">12</div>
+      <div class="stat-label">Handoffs today</div>
+    </div>
+    <div class="stat">
+      <span class="pill modeled">Modeled</span>
+      <div class="stat-value">150<span style="font-size:var(--t-h3)"> min</span></div>
+      <div class="stat-label">Staff time per case</div>
+    </div>
+    <div class="stat">
+      <span class="pill modeled">Modeled</span>
+      <div class="stat-value">48–120<span style="font-size:var(--t-h3)"> h</span></div>
+      <div class="stat-label">Vendor turnaround, unmonitored</div>
+    </div>
+    <div class="stat">
+      <span class="pill derived">Derived</span>
+      <div class="stat-value">500</div>
+      <div class="stat-label">Cases per year modeled</div>
+    </div>
+  </div>
+
+  <div class="hero-row">
+    <div class="hero contain">
+      <!-- Anchor coordinates emitted by build_isometric.py --anchors -->
+      <div class="hero-art">
+        <img src="volunteer-screening.hero.svg" alt="">
+        <!-- Emitted centroids, nudged apart so adjacent zones do not collide.
+             Always re-check placement in the render, never only in source. -->
+        <div class="anchor" style="left:47%;top:17%"><span class="n">1</span>Web intake</div>
+        <div class="anchor" style="left:78%;top:41%"><span class="n">2</span>Orchestration</div>
+        <div class="anchor" style="left:19%;top:38%"><span class="n">3</span>Branch manager</div>
+        <div class="anchor" style="left:44%;top:57%"><span class="n">4</span>Screening vendor</div>
+      </div>
+      <div class="hero-caption">
+        <div class="hero-thesis">One spine from interest to first shift.</div>
+        <span class="concept-tag">Concept visualization</span>
+      </div>
+    </div>
+
+    <div class="anchor-card">
+      <span class="pill modeled">Modeled</span>
+      <div>
+        <div class="anchor-value">1,042</div>
+        <div class="anchor-unit">hours returned / year</div>
+      </div>
+      <pre class="formula">150 min today − 25 min managed
+  = 125 min recovered / case
+
+125 min × 500 cases ÷ 60
+  = 1,042 hours / year
+<span class="out">1,042 h × $30–$45 = $31.3K–$46.9K</span></pre>
+      <p class="caveat">Recovered capacity, not cash savings. Case volume, per-step
+        minutes and loaded labor rate are model assumptions pending a client time
+        study. Cash impact requires a defined spend reduction.</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2 class="section-title">Four automations, one spine</h2>
+    <div class="section-note">Trigger · record · owner · evidence</div>
+  </div>
+
+  <div class="wedges">
+    <article class="wedge" data-n="01">
+      <div class="wedge-head">
+        <span class="wedge-n">01</span>
+        <h3 class="wedge-title">Structured intake</h3>
+      </div>
+      <div class="ba">
+        <div class="now"><h4>Current path</h4>
+          <p>A generic number or inbox, triaged as a side duty, answered with a flat PDF to print and sign by hand.</p></div>
+        <div class="next"><h4>Governed path</h4>
+          <p>An embedded form creates the case, captures the chosen location, and starts an SLA clock on submission.</p></div>
+      </div>
+      <div class="wedge-foot">
+        <span class="human"><b>Human:</b> owner accepts or reassigns</span>
+        <span class="kpi">KPI: time-to-owner</span>
+      </div>
+    </article>
+
+    <article class="wedge" data-n="02">
+      <div class="wedge-head">
+        <span class="wedge-n">02</span>
+        <h3 class="wedge-title">Routing and approval</h3>
+      </div>
+      <div class="ba">
+        <div class="now"><h4>Current path</h4>
+          <p>The triager deciphers handwriting, emails the site manager, and waits for a reply to proceed.</p></div>
+        <div class="next"><h4>Governed path</h4>
+          <p>An adaptive card reaches the branch manager where they already work; the decision is written to the record.</p></div>
+      </div>
+      <div class="wedge-foot">
+        <span class="human"><b>Human:</b> manager accepts the volunteer</span>
+        <span class="kpi">KPI: approval latency</span>
+      </div>
+    </article>
+
+    <article class="wedge" data-n="03">
+      <div class="wedge-head">
+        <span class="wedge-n">03</span>
+        <h3 class="wedge-title">Vendor handoff</h3>
+      </div>
+      <div class="ba">
+        <div class="now"><h4>Current path</h4>
+          <p>Details are re-keyed into the vendor portal; the volunteer re-enters everything on an unexpected third-party email.</p></div>
+        <div class="next"><h4>Governed path</h4>
+          <p>The request goes through the verified lane. The volunteer is told the vendor is coming, so nothing arrives as a surprise.</p></div>
+      </div>
+      <div class="wedge-foot">
+        <span class="human"><b>Human:</b> reviewer owns adverse results</span>
+        <span class="kpi">KPI: re-keying eliminated</span>
+      </div>
+    </article>
+
+    <article class="wedge" data-n="04">
+      <div class="wedge-head">
+        <span class="wedge-n">04</span>
+        <h3 class="wedge-title">Result and first shift</h3>
+      </div>
+      <div class="ba">
+        <div class="now"><h4>Current path</h4>
+          <p>Results post silently in the portal. Someone refreshes it daily, then restarts an email thread to schedule.</p></div>
+        <div class="next"><h4>Governed path</h4>
+          <p>Results land on the permissioned record, notify the manager, release the handbook and propose a shift from real calendar availability.</p></div>
+      </div>
+      <div class="wedge-foot">
+        <span class="human"><b>Human:</b> calendar owner confirms</span>
+        <span class="kpi">KPI: interest-to-first-shift</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="flow-row">
+    <div class="flow now">
+      <div class="flow-head">
+        <span class="flow-title">Current path</span>
+        <span class="pill risk">Hypothesis</span>
+      </div>
+      <div class="chain">
+        <span class="step">Call or generic inbox</span><span class="sep">›</span>
+        <span class="step">Manual triage</span><span class="sep">›</span>
+        <span class="step">Print + sign PDF</span><span class="sep">›</span>
+        <span class="step">Email + decipher</span><span class="sep">›</span>
+        <span class="step">Re-key to portal</span><span class="sep">›</span>
+        <span class="step">Refresh daily</span>
+      </div>
+      <p class="flow-note">Discovery question: where do ownership, status and evidence live today?</p>
+    </div>
+
+    <div class="flow-arrow">→</div>
+
+    <div class="flow next">
+      <div class="flow-head">
+        <span class="flow-title">Governed path</span>
+        <span class="pill verified">Pilot design</span>
+      </div>
+      <div class="chain">
+        <span class="step">One form</span><span class="sep">›</span>
+        <span class="step">Case record</span><span class="sep">›</span>
+        <span class="step">Owner + SLA</span><span class="sep">›</span>
+        <span class="step">Manager approves</span><span class="sep">›</span>
+        <span class="step">Vendor lane</span><span class="sep">›</span>
+        <span class="step">Notify + schedule</span>
+      </div>
+      <p class="flow-note">Sensitive identifiers go directly to the screening vendor — never through the form or email.</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <h3 class="panel-title">12-week proof</h3>
+      <div class="gates">
+        <div class="gate">
+          <div class="gate-value">≥60%</div>
+          <div class="gate-label">reduction in staff minutes per case</div>
+        </div>
+        <div class="gate">
+          <div class="gate-value">100%</div>
+          <div class="gate-label">cases with a named owner and clock</div>
+        </div>
+        <div class="gate">
+          <div class="gate-value">0</div>
+          <div class="gate-label">sensitive identifiers in forms or email</div>
+        </div>
+        <div class="gate">
+          <div class="gate-value">0</div>
+          <div class="gate-label">automated eligibility decisions</div>
+        </div>
+      </div>
+      <p class="caveat" style="margin-top:24px">Weeks 1–4 baseline the real volumes and
+        per-step minutes. Weeks 5–12 run the governed flow at one location. Scale only
+        after measured ROI, exception behavior and adoption are verified.</p>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">Guardrails</h3>
+      <ul class="checks">
+        <li>Eligibility and adverse-action decisions stay with the authorized reviewer.</li>
+        <li>Item-level permissions: each site sees only its own volunteers.</li>
+        <li>Minimum necessary data; retention set deliberately on screening results.</li>
+        <li>Integration lane to the screening vendor confirmed before any commitment.</li>
+        <li>PDFs remain as generated evidence — never as the intake database.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ask">
+    <div>
+      <div class="ask-label">Decision requested</div>
+      <div class="ask-text">Authorize a 45-minute workflow baseline and a 30-day time study at one location.</div>
+    </div>
+    <div class="legend">
+      <span class="pill public">Public</span>
+      <span class="pill derived">Derived</span>
+      <span class="pill modeled">Modeled</span>
+      <span class="pill verified">Client-verified</span>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p class="sources">Illustrative reconstruction of a delivered volunteer-screening
+      automation, bundled as a worked exemplar for the generate-zen-smart-business-proposals
+      skill. Handoff counts, per-case minutes, annual case volume and loaded labor rate are
+      model assumptions, not measured association data. Concept proposal — not a claim of
+      current deployment or client endorsement.</p>
+    <div class="zen-footer">ZEN AI Co.<br>arsenal.world</div>
+  </footer>
+
+</div>
+</body>
+</html>

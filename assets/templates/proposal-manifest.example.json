@@ -1,0 +1,65 @@
+{
+  "client": {
+    "name": "Example Organization",
+    "scope": "Illustrative operating model"
+  },
+  "proposal": {
+    "title": "Example Organization Automation Kit",
+    "as_of": "2026-07-28",
+    "mode": "executive-plus-evidence",
+    "concept_only": true
+  },
+  "research": {
+    "facts": [
+      {
+        "id": "fact-001",
+        "claim": "Example public operating requirement used to define the workflow.",
+        "kind": "public_fact",
+        "source_title": "Official Example Source",
+        "source_url": "https://example.org/source",
+        "source_date": "2026-01-01",
+        "accessed": "2026-07-28",
+        "confidence": "high"
+      }
+    ],
+    "systems": [
+      {
+        "name": "Microsoft 365",
+        "evidence_state": "hypothesis",
+        "evidence_ids": [],
+        "discovery_question": "Confirm the tenant, licenses, connectors and data policies."
+      }
+    ]
+  },
+  "savings_model_path": "savings-model.example.json",
+  "reported_metrics": {
+    "recovered_hours": 1041.7,
+    "capacity_value_low": 31250,
+    "capacity_value_high": 46875
+  },
+  "visual": {
+    "deterministic_typography": true,
+    "generated_art_contains_final_text": false,
+    "has_evidence_sheet": true,
+    "official_logo": true
+  },
+  "controls": {
+    "human_decision_boundary": true,
+    "sensitive_data_minimized": true,
+    "integration_verified_or_labeled": true
+  },
+  "deliverables": [
+    {
+      "type": "executive_png",
+      "path": "output/executive.png"
+    },
+    {
+      "type": "evidence_png",
+      "path": "output/evidence.png"
+    },
+    {
+      "type": "pdf",
+      "path": "output/proposal.pdf"
+    }
+  ]
+}
